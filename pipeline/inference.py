@@ -1,5 +1,6 @@
 import sys
 import os
+import  numpy as np
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 import joblib
 from  pipeline.preprocessing import  preprocess
@@ -19,8 +20,7 @@ def predict_email(text: str):
     processed = preprocess(text)
     X_new = tfidf.transform(processed)
     prediction= model.predict(X_new)[0]
-    print(prediction)
-    print()
-    probablity = model.predict(X_new)
-    print(probablity)
+    probas = model.predict_proba(X_new)
+    pred_class_indices = np.argmax(probas, axis=1)
+    predicted_classes = model.classes_[pred_class_indices]
     return label_map.get(prediction, str(prediction))

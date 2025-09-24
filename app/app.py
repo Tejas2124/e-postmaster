@@ -6,6 +6,9 @@ from fastapi import  FastAPI
 from pydantic import BaseModel, Field
 from googleapiclient.model import BaseModel
 from pipeline.inference import predict_email
+import logging
+logging.getLogger("uvicorn.access").disabled = False
+
 
 
 app = FastAPI()
@@ -34,7 +37,8 @@ def health_check():
 def predict_mail(data):
     content = data
     ans  = predict_email(content)
-    return  ans
+    print(ans)
+    return ans
 
 
 
