@@ -36,12 +36,10 @@ def health_check():
 @app.post("/predict")
 def predict_mail(data):
     content = data
-    ans  = predict_email(content)
-    print(ans)
-    return ans
-
-
-
-
-
-
+    ans,probablity,each_prob  = predict_email(content)
+    return {"predicted_label": ans,
+            "probablity_of_label":probablity,
+            "negative_prob":each_prob[0],
+            "neutral_prob":each_prob[1],
+            "positive_prob":each_prob[2]
+            }

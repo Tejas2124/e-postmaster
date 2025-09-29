@@ -14,13 +14,13 @@ xgboostmodel = joblib.load("models/xgb_model.pkl")
 model = rf_model
 
 
-label_map = {0: "Neutral", 1: "Positive", -1: "Negative"}
+label_map = {-1: "negative", 0: "neutral", 1: "Positive"}
 
 def predict_email(text: str):
     processed = preprocess(text)
-    X_new = tfidf.transform(processed)
-    prediction= model.predict(X_new)[0]
-    probas = model.predict_proba(X_new)
+    x_new = tfidf.transform([processed])
+    prediction = model.predict(x_new)[0]
+    probas = model.predict_proba(x_new)
     pred_class_indices = np.argmax(probas, axis=1)
-    predicted_classes = model.classes_[pred_class_indices]
-    return label_map.get(prediction, str(prediction))
+    probablity = round(float(probas[0][pred_class_indices])*100,3)
+    return label_map.get(prediction, str(prediction)),probablity,probas[0].tolist()

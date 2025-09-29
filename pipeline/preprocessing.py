@@ -24,4 +24,4 @@ def preprocess(text):
     text = text.lower()
     text = remove_punc(text)
     stemmed = stem_words(text)
-    return stemmed.split()
+    return stemmed
